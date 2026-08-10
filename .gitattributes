@@ -1,0 +1,5 @@
+docker/entrypoints/rails.sh text eol=lf
+docker/entrypoints/vite.sh text eol=lf
+docker/entrypoints/helpers/pg_database_url.rb text eol=lf
+bin/rails text eol=lf
+bin/vite text eol=lf
