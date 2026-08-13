@@ -2,13 +2,15 @@
 import { computed } from 'vue';
 import { useMapGetter } from 'dashboard/composables/store';
 import { useAccount } from 'dashboard/composables/useAccount';
+import { useConfig } from 'dashboard/composables/useConfig';
 import { FEATURE_FLAGS } from '../../../../featureFlags';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import ConversationRequiredAttributes from 'dashboard/components-next/ConversationWorkflow/ConversationRequiredAttributes.vue';
 import AutoResolve from 'dashboard/routes/dashboard/settings/account/components/AutoResolve.vue';
 
-const { accountId } = useAccount();
+const { accountId, isOnChatwootCloud } = useAccount();
+const { isEnterprise, enterprisePlanName } = useConfig();
 const isFeatureEnabledonAccount = useMapGetter(
   'accounts/isFeatureEnabledonAccount'
 );
@@ -26,6 +28,12 @@ const showRequiredAttributes = computed(() => {
     FEATURE_FLAGS.CONVERSATION_REQUIRED_ATTRIBUTES
   );
 });
+
+const shouldShowRequiredAttributes = computed(
+  () =>
+    isOnChatwootCloud.value ||
+    (isEnterprise && enterprisePlanName === 'enterprise')
+);
 </script>
 
 <template>
@@ -41,7 +49,10 @@ const showRequiredAttributes = computed(() => {
     <template #body>
       <div class="flex flex-col gap-6 mt-4">
         <AutoResolve v-if="showAutoResolutionConfig" />
-        <ConversationRequiredAttributes :is-enabled="showRequiredAttributes" />
+        <ConversationRequiredAttributes
+          v-if="shouldShowRequiredAttributes"
+          :is-enabled="showRequiredAttributes"
+        />
       </div>
     </template>
   </SettingsLayout>
