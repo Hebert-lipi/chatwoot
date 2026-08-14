@@ -9,7 +9,22 @@ export default {
   mounted() {
     this.setColorTheme();
     this.listenToThemeChanges();
-    this.setLocale(window.chatwootConfig.selectedLocale);
+
+    const serverLocale = window.chatwootConfig.selectedLocale;
+    const browserLocale = navigator.language?.replace('-', '_');
+    const enabledLocales = window.chatwootConfig.enabledLanguages.map(
+      locale => locale.iso_639_1_code
+    );
+    const browserLanguage = browserLocale?.split('_')[0];
+    const preferredBrowserLocale = enabledLocales.includes(browserLocale)
+      ? browserLocale
+      : enabledLocales.find(locale => locale === browserLanguage);
+
+    this.setLocale(
+      serverLocale === 'en' && preferredBrowserLocale
+        ? preferredBrowserLocale
+        : serverLocale
+    );
   },
   methods: {
     setColorTheme() {

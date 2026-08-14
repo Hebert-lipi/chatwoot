@@ -11,6 +11,14 @@ const globalConfig = useMapGetter('globalConfig/get');
     v-if="globalConfig.logoThumbnail"
     v-bind="attrs"
     :src="globalConfig.logoThumbnail"
+    class="object-contain"
+    :class="{ 'dark:hidden': globalConfig.logoThumbnailDark }"
+  />
+  <img
+    v-if="globalConfig.logoThumbnailDark"
+    v-bind="attrs"
+    :src="globalConfig.logoThumbnailDark"
+    class="hidden object-contain dark:block"
   />
   <svg
     v-else
